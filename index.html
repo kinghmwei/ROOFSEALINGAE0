@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RoofSealing.ae – Roof Waterproofing Dubai Specialists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0d1f3c;
+    --navy-light: #112244;
+    --orange: #ff6b00;
+    --orange-bright: #ff8c00;
+    --orange-glow: rgba(255,107,0,0.3);
+    --green: #00c97a;
+    --green-glow: rgba(0,201,122,0.2);
+    --white: #ffffff;
+    --gray-light: #f0f4f8;
+    --gray-mid: #8899aa;
+    --black: #060e1a;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    position: fixed; width: 14px; height: 14px;
+    background: var(--orange); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform .08s ease, background .2s;
+    box-shadow: 0 0 20px var(--orange), 0 0 40px var(--orange-glow);
+  }
+  #cursor-ring {
+    position: fixed; width: 40px; height: 40px;
+    border: 1.5px solid var(--orange);
+    border-radius: 50%; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .18s ease, width .2s, height .2s;
+    opacity: .5;
+  }
+  body:hover #cursor { transform: translate(-50%,-50%) scale(1); }
+
+  /* ── PARTICLE CANVAS ── */
+  #particle-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* ── LOADER ── */
+  #loader {
+    position: fixed; inset: 0; background: var(--black);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    z-index: 10000; transition: opacity .8s ease, visibility .8s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-ring {
+    width: 80px; height: 80px;
+    border: 3px solid transparent;
+    border-top-color: var(--orange);
+    border-right-color: var(--green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  .loader-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; letter-spacing: 4px;
+    color: var(--orange); margin-top: 20px;
+    animation: pulse-text 1.5s ease infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes pulse-text { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(6,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,107,0,0.15);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    transition: all .4s;
+  }
+  nav.scrolled {
+    background: rgba(6,14,26,0.97);
+    box-shadow: 0 4px 40px rgba(255,107,0,0.1);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px; font-weight: 900;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 15px var(--orange-glow);
+    animation: logo-pulse 3s ease infinite;
+  }
+  @keyframes logo-pulse {
+    0%,100%{ box-shadow: 0 0 15px var(--orange-glow); }
+    50%{ box-shadow: 0 0 30px rgba(255,107,0,0.5); }
+  }
+  .nav-links { display: flex; gap: 35px; list-style: none; }
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gray-mid); text-decoration: none;
+    position: relative; transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -3px; left: 0; width: 0; height: 1.5px;
+    background: var(--orange);
+    transition: width .3s ease;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white); border: none;
+    padding: 10px 24px; border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer;
+    text-decoration: none; display: flex; align-items: center; gap: 8px;
+    transition: all .3s;
+    box-shadow: 0 0 20px rgba(255,107,0,0.3);
+    position: relative; overflow: hidden;
+  }
+  .nav-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform .4s;
+  }
+  .nav-cta:hover::before { transform: translateX(100%); }
+  .nav-cta:hover { box-shadow: 0 0 40px rgba(255,107,0,0.5); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse at 20% 50%, rgba(13,31,60,0.8) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,107,0,0.05) 0%, transparent 50%),
+                var(--black);
+  }
+
+  /* Animated grid floor */
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      linear-gradient(rgba(255,107,0,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,0,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: grid-move 20s linear infinite;
+    transform: perspective(600px) rotateX(60deg) translateY(-10%);
+    transform-origin: bottom;
+  }
+  @keyframes grid-move { from{background-position:0 0} to{background-position:0 60px} }
+
+  /* Scanning line */
+  .scan-line {
+    position: absolute; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    animation: scan 4s ease-in-out infinite;
+    z-index: 2; opacity: 0.4;
+  }
+  @keyframes scan {
+    0%{top: 0%; opacity:0} 10%{opacity:.4}
+    90%{opacity:.4} 100%{top: 100%; opacity:0}
+  }
+
+  .hero-content {
+    position: relative; z-index: 5;
+    max-width: 900px; padding: 0 20px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,107,0,0.1);
+    border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 50px; padding: 6px 16px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 30px;
+    animation: float-badge 3s ease infinite;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; background: var(--orange);
+    border-radius: 50%; animation: blink 1.5s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  @keyframes float-badge {
+    0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)}
+  }
+
+  .hero-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(36px, 6vw, 82px);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -1px; margin-bottom: 20px;
+  }
+  .hero-title .line1 { display: block; color: var(--white); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--orange), #ffaa00, var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { to{background-position:200% center} }
+  .hero-title .line3 { display: block; color: var(--white); }
+
+  .hero-subtitle {
+    font-size: clamp(16px,2vw,20px); color: var(--gray-mid);
+    font-weight: 400; line-height: 1.6; margin-bottom: 40px;
+    max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+  .hero-subtitle strong { color: var(--green); }
+
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+    color: var(--white); border: none;
+    padding: 16px 36px; border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px;
+    transition: all .3s;
+    box-shadow: 0 0 30px rgba(255,107,0,0.4), 0 4px 20px rgba(0,0,0,0.3);
+    position: relative; overflow: hidden;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    transform: translateY(100%); transition: transform .3s;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(255,107,0,0.6), 0 8px 30px rgba(0,0,0,0.4); }
+  .btn-primary:hover::after { transform: translateY(0); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white); border: 1px solid rgba(255,255,255,0.2);
+    padding: 16px 36px; border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; cursor: pointer;
+    text-decoration: none; display: inline-flex;
+    align-items: center; gap: 10px;
+    transition: all .3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-secondary:hover {
+    border-color: var(--green); color: var(--green);
+    box-shadow: 0 0 30px rgba(0,201,122,0.2);
+    transform: translateY(-3px);
+  }
+
+  /* Stats strip */
+  .hero-stats {
+    display: flex; gap: 0; justify-content: center;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px; overflow: hidden;
+    max-width: 700px; margin: 0 auto;
+  }
+  .hero-stat {
+    flex: 1; padding: 20px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px; font-weight: 900;
+    color: var(--orange);
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 11px; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gray-mid);
+    margin-top: 4px; display: block;
+  }
+  .hero-stat::before {
+    content:''; position:absolute; top:0; left:-100%;
+    width:100%; height:100%;
+    background: linear-gradient(90deg, transparent, rgba(255,107,0,0.05), transparent);
+    animation: stat-sweep 4s ease infinite;
+  }
+  .hero-stat:nth-child(2)::before { animation-delay: .8s; }
+  .hero-stat:nth-child(3)::before { animation-delay: 1.6s; }
+  .hero-stat:nth-child(4)::before { animation-delay: 2.4s; }
+  @keyframes stat-sweep { from{left:-100%} to{left:100%} }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 5; animation: float-badge 2s ease infinite;
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--orange), transparent);
+    animation: scan-line 2s ease infinite;
+  }
+  .scroll-text {
+    font-size: 9px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gray-mid);
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { position: relative; z-index: 2; }
+
+  .section-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 30px; height: 1.5px;
+    background: var(--orange);
+  }
+  .section-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900; line-height: 1.1;
+  }
+  .section-title .accent { color: var(--orange); }
+  .section-title .green { color: var(--green); }
+
+  /* ── WHY CHOOSE US ── */
+  #why {
+    padding: 120px 5%;
+    background: var(--navy);
+  }
+  .why-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .why-features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+  .feature-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px; padding: 24px;
+    position: relative; overflow: hidden;
+    transition: all .4s;
+    cursor: default;
+  }
+  .feature-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s;
+  }
+  .feature-card:hover { transform: translateY(-5px); border-color: rgba(255,107,0,0.3); background: rgba(255,107,0,0.05); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon { font-size: 28px; margin-bottom: 12px; display: block; }
+  .feature-card h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 1px; margin-bottom: 6px; color: var(--white);
+  }
+  .feature-card p { font-size: 13px; color: var(--gray-mid); line-height: 1.5; }
+
+  /* Right side visual */
+  .why-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+  .why-orb {
+    width: 340px; height: 340px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,107,0,0.2), rgba(13,31,60,0.8));
+    border: 1px solid rgba(255,107,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    animation: orb-rotate 20s linear infinite;
+    box-shadow: 0 0 60px rgba(255,107,0,0.1), inset 0 0 60px rgba(255,107,0,0.05);
+  }
+  @keyframes orb-rotate {
+    0%{box-shadow: 0 0 60px rgba(255,107,0,0.1), 0 0 120px rgba(255,107,0,0.05);}
+    50%{box-shadow: 0 0 80px rgba(255,107,0,0.2), 0 0 160px rgba(255,107,0,0.08);}
+    100%{box-shadow: 0 0 60px rgba(255,107,0,0.1), 0 0 120px rgba(255,107,0,0.05);}
+  }
+  .why-orb-ring {
+    position: absolute; border-radius: 50%; border: 1px dashed rgba(255,107,0,0.15);
+    animation: ring-spin 15s linear infinite;
+  }
+  .why-orb-ring:nth-child(1) { width: 100%; height: 100%; }
+  .why-orb-ring:nth-child(2) { width: 120%; height: 120%; animation-duration: 25s; animation-direction: reverse; }
+  .why-orb-ring:nth-child(3) { width: 140%; height: 140%; animation-duration: 35s; }
+  @keyframes ring-spin { to{transform: rotate(360deg)} }
+  .why-orb-center {
+    text-align: center; position: relative; z-index: 2;
+  }
+  .why-orb-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 64px; font-weight: 900; color: var(--orange);
+    line-height: 1;
+    text-shadow: 0 0 30px rgba(255,107,0,0.5);
+  }
+  .why-orb-label {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray-mid); margin-top: 4px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 120px 5%;
+    background: var(--black);
+  }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .services-header { text-align: center; margin-bottom: 70px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px; overflow: hidden;
+  }
+  .service-card {
+    background: var(--navy);
+    padding: 40px 30px;
+    position: relative; overflow: hidden;
+    transition: all .5s cubic-bezier(.16,1,.3,1);
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,107,0,0.08), transparent);
+    opacity: 0; transition: opacity .4s;
+  }
+  .service-card::after {
+    content: attr(data-num);
+    position: absolute; bottom: -10px; right: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 80px; font-weight: 900;
+    color: rgba(255,107,0,0.04);
+    line-height: 1; pointer-events: none;
+    transition: all .4s;
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-card:hover::after { color: rgba(255,107,0,0.08); transform: scale(1.1); }
+  .service-card:hover { transform: scale(1.02); z-index: 2; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .service-icon {
+    font-size: 40px; margin-bottom: 20px; display: block;
+    filter: drop-shadow(0 0 10px var(--orange-glow));
+  }
+  .service-card h3 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 20px; font-weight: 700; margin-bottom: 12px;
+    color: var(--white);
+  }
+  .service-card p { font-size: 14px; color: var(--gray-mid); line-height: 1.6; }
+  .service-line {
+    display: block; width: 30px; height: 2px;
+    background: var(--orange); margin-top: 20px;
+    transition: width .4s;
+  }
+  .service-card:hover .service-line { width: 60px; }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 120px 5%;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .how-inner { max-width: 1200px; margin: 0 auto; }
+  .how-header { text-align: center; margin-bottom: 80px; }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; position: relative;
+  }
+  .steps::before {
+    content: ''; position: absolute;
+    top: 50px; left: 12.5%; right: 12.5%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--orange), var(--orange), var(--orange), transparent);
+    z-index: 0;
+  }
+  .step { text-align: center; padding: 0 20px; position: relative; z-index: 1; }
+  .step-num-wrap {
+    width: 100px; height: 100px; margin: 0 auto 24px;
+    position: relative;
+  }
+  .step-num-bg {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: var(--black); border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    transition: all .4s;
+    box-shadow: 0 0 20px var(--orange-glow);
+  }
+  .step:hover .step-num-bg {
+    background: var(--orange); transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,107,0,0.5);
+  }
+  .step-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px; font-weight: 900; color: var(--orange);
+    transition: color .4s;
+  }
+  .step:hover .step-num { color: var(--white); }
+  .step-orbit {
+    position: absolute; inset: -10px; border-radius: 50%;
+    border: 1px dashed rgba(255,107,0,0.3);
+    animation: ring-spin 8s linear infinite;
+  }
+  .step h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 16px; font-weight: 700;
+    margin-bottom: 10px; color: var(--white);
+  }
+  .step p { font-size: 13px; color: var(--gray-mid); line-height: 1.5; }
+
+  /* ── ISO BADGES ── */
+  #quality {
+    padding: 80px 5%;
+    background: linear-gradient(135deg, rgba(0,201,122,0.05), var(--black));
+    border-top: 1px solid rgba(0,201,122,0.1);
+    border-bottom: 1px solid rgba(0,201,122,0.1);
+  }
+  .quality-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 40px;
+  }
+  .quality-text h2 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 32px; font-weight: 900;
+    color: var(--white); margin-bottom: 10px;
+  }
+  .quality-text p { font-size: 15px; color: var(--gray-mid); max-width: 400px; }
+  .iso-badges { display: flex; gap: 20px; flex-wrap: wrap; }
+  .iso-badge {
+    background: rgba(0,201,122,0.08);
+    border: 1px solid rgba(0,201,122,0.3);
+    border-radius: 8px; padding: 20px 24px;
+    text-align: center; min-width: 130px;
+    position: relative; overflow: hidden;
+    transition: all .4s;
+  }
+  .iso-badge::before {
+    content: ''; position: absolute;
+    top: -100%; left: 0; right: 0; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,201,122,0.1), transparent);
+    transition: top .4s;
+  }
+  .iso-badge:hover::before { top: 0; }
+  .iso-badge:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,201,122,0.2); border-color: var(--green); }
+  .iso-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px; font-weight: 900; color: var(--green);
+  }
+  .iso-name {
+    font-size: 11px; color: var(--gray-mid);
+    letter-spacing: 1px; margin-top: 4px; display: block;
+  }
+
+  /* ── FAQ ── */
+  #faq {
+    padding: 120px 5%;
+    background: var(--black);
+  }
+  .faq-inner { max-width: 900px; margin: 0 auto; }
+  .faq-header { text-align: center; margin-bottom: 60px; }
+  .faq-item {
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px; margin-bottom: 12px;
+    overflow: hidden; transition: border-color .3s;
+  }
+  .faq-item.open { border-color: rgba(255,107,0,0.3); }
+  .faq-q {
+    padding: 22px 28px; display: flex;
+    align-items: center; justify-content: space-between;
+    cursor: pointer; font-size: 16px; font-weight: 600;
+    color: var(--white); transition: color .3s;
+    background: rgba(255,255,255,0.02);
+  }
+  .faq-q:hover { color: var(--orange); }
+  .faq-item.open .faq-q { color: var(--orange); }
+  .faq-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+    transition: all .4s; font-weight: 300;
+  }
+  .faq-item.open .faq-icon { background: var(--orange); border-color: var(--orange); transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .4s ease, padding .3s;
+    background: rgba(255,255,255,0.01);
+  }
+  .faq-a.open { max-height: 300px; }
+  .faq-a-inner { padding: 0 28px 22px; font-size: 14px; color: var(--gray-mid); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 120px 5%;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .test-inner { max-width: 1200px; margin: 0 auto; }
+  .test-header { text-align: center; margin-bottom: 60px; }
+  .test-track { display: flex; gap: 24px; overflow: hidden; }
+  .test-slider { display: flex; gap: 24px; animation: slider-scroll 30s linear infinite; }
+  @keyframes slider-scroll {
+    0%{transform:translateX(0)} 100%{transform:translateX(-50%)}
+  }
+  .test-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px; padding: 32px;
+    min-width: 340px; max-width: 340px;
+    position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .test-card::before {
+    content: '"'; position: absolute;
+    top: 10px; right: 20px;
+    font-size: 80px; color: rgba(255,107,0,0.08);
+    font-family: Georgia, serif; line-height: 1;
+  }
+  .stars { color: var(--orange); font-size: 16px; margin-bottom: 16px; letter-spacing: 2px; }
+  .test-text { font-size: 14px; color: var(--gray-mid); line-height: 1.7; margin-bottom: 20px; }
+  .test-author { font-family: 'Exo 2', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); }
+  .test-role { font-size: 12px; color: var(--orange); letter-spacing: 1px; margin-top: 2px; }
+
+  /* ── CTA SECTION ── */
+  #cta {
+    padding: 120px 5%;
+    background: var(--black);
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(255,107,0,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 0% 100%, rgba(0,201,122,0.05) 0%, transparent 50%);
+  }
+  .cta-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,107,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,107,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .cta-inner {
+    max-width: 800px; margin: 0 auto;
+    text-align: center; position: relative; z-index: 2;
+  }
+  .cta-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .cta-sub { font-size: 16px; color: var(--gray-mid); margin-bottom: 40px; }
+  .cta-phone {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px; color: var(--orange);
+    text-decoration: none; display: inline-block;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255,107,0,0.4);
+    transition: all .3s;
+  }
+  .cta-phone:hover { text-shadow: 0 0 40px rgba(255,107,0,0.8); }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── PRICING ── */
+  #pricing {
+    padding: 80px 5%;
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(255,107,0,0.1);
+  }
+  .pricing-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+  .price-card {
+    background: linear-gradient(135deg, rgba(255,107,0,0.08), rgba(255,107,0,0.02));
+    border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 16px; padding: 50px;
+    position: relative; overflow: hidden;
+    margin-top: 40px;
+  }
+  .price-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-bright), var(--orange));
+    background-size: 200%;
+    animation: shimmer 3s linear infinite;
+  }
+  .price-range {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(32px,5vw,52px); font-weight: 900;
+    color: var(--orange);
+    text-shadow: 0 0 30px var(--orange-glow);
+  }
+  .price-unit { font-size: 16px; color: var(--gray-mid); margin-bottom: 20px; }
+  .price-note { font-size: 13px; color: var(--gray-mid); line-height: 1.7; margin-top: 20px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 60px 5% 30px;
+  }
+  .footer-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px; margin-bottom: 50px;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px; font-weight: 900;
+    color: var(--white); margin-bottom: 16px; display: block;
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-desc { font-size: 13px; color: var(--gray-mid); line-height: 1.7; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gray-mid); text-decoration: none; font-size: 14px;
+    transition: all .3s;
+  }
+  .social-btn:hover {
+    background: var(--orange); border-color: var(--orange);
+    color: var(--white); transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--orange-glow);
+  }
+  .footer-col h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--orange); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 13px; color: var(--gray-mid);
+    text-decoration: none; transition: color .3s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .footer-col ul li a::before {
+    content: '›'; color: var(--orange); font-size: 16px;
+  }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 15px;
+    font-size: 12px; color: var(--gray-mid);
+  }
+
+  /* ── FLOATING WHATSAPP ── */
+  .wa-float {
+    position: fixed; bottom: 30px; right: 30px; z-index: 500;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25d366; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; text-decoration: none; color: white;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+    animation: wa-pulse 2.5s ease infinite;
+    transition: transform .3s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  @keyframes wa-pulse {
+    0%,100%{box-shadow: 0 8px 30px rgba(37,211,102,0.4)}
+    50%{box-shadow: 0 8px 50px rgba(37,211,102,0.7)}
+  }
+
+  /* ── ANIMATE IN ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(40px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── CLIENTS TICKER ── */
+  #clients {
+    padding: 50px 5%;
+    background: rgba(255,255,255,0.01);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    overflow: hidden;
+  }
+  .clients-label {
+    text-align: center; font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray-mid); margin-bottom: 30px;
+  }
+  .ticker-wrap { overflow: hidden; position: relative; }
+  .ticker-wrap::before, .ticker-wrap::after {
+    content: ''; position: absolute;
+    top: 0; bottom: 0; width: 100px; z-index: 2;
+  }
+  .ticker-wrap::before { left: 0; background: linear-gradient(to right, var(--black), transparent); }
+  .ticker-wrap::after { right: 0; background: linear-gradient(to left, var(--black), transparent); }
+  .ticker { display: flex; gap: 60px; animation: ticker 20s linear infinite; }
+  .ticker-item {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 2px; color: rgba(255,255,255,0.2);
+    white-space: nowrap; flex-shrink: 0;
+    transition: color .3s;
+  }
+  .ticker-item:hover { color: var(--orange); }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .why-inner { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hero-stats { flex-direction: column; }
+    .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  }
+
+  /* ── GLITCH TEXT EFFECT ── */
+  .glitch {
+    position: relative;
+  }
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: inherit;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .glitch::before {
+    left: 2px; text-shadow: -1px 0 rgba(255,107,0,0.5);
+    animation: glitch1 3s infinite;
+  }
+  .glitch::after {
+    left: -2px; text-shadow: 1px 0 rgba(0,201,122,0.5);
+    animation: glitch2 3s infinite;
+  }
+  @keyframes glitch1 {
+    0%,90%,100%{clip-path:inset(0 0 100% 0)}
+    92%{clip-path:inset(30% 0 50% 0)}
+    94%{clip-path:inset(60% 0 20% 0)}
+    96%{clip-path:inset(10% 0 70% 0)}
+  }
+  @keyframes glitch2 {
+    0%,93%,100%{clip-path:inset(0 0 100% 0)}
+    95%{clip-path:inset(40% 0 40% 0)}
+    97%{clip-path:inset(70% 0 10% 0)}
+    99%{clip-path:inset(20% 0 60% 0)}
+  }
+
+  /* Number counter animation */
+  .counter { display: inline-block; }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <div class="loader-text">INITIALIZING ROOFSEALING.AE</div>
+</div>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Particle Canvas -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🏠</div>
+    ROOF<span>SEALING</span>.AE
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#quality">Quality</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a href="https://wa.me/971523140524" class="nav-cta" target="_blank">
+    📞 GET A QUOTE
+  </a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="scan-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Dubai's #1 Waterproofing Specialists
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">ROOF WATERPROOFING</span>
+      <span class="line2 glitch" data-text="DUBAI SPECIALISTS">DUBAI SPECIALISTS</span>
+      <span class="line3">VILLA · FLAT ROOF · WAREHOUSE</span>
+    </h1>
+    <p class="hero-subtitle">
+      German Frankosil® liquid membrane technology with <strong>20-Year Warranty</strong>. 
+      Seamless protection engineered for extreme UAE heat and UV exposure.
+    </p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/971523140524" class="btn-primary" target="_blank">
+        🛡️ FREE SITE CONSULTATION
+      </a>
+      <a href="#services" class="btn-secondary">
+        ⚡ EXPLORE SERVICES
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num counter" data-target="20">0</span><span class="hero-stat-num" style="font-size:16px">YR</span>
+        <span class="hero-stat-label">Warranty</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num counter" data-target="120">0</span><span class="hero-stat-num" style="font-size:16px">°C</span>
+        <span class="hero-stat-label">Heat Resistant</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">ISO</span>
+        <span class="hero-stat-label">Certified</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num counter" data-target="100">0</span><span class="hero-stat-num" style="font-size:16px">%</span>
+        <span class="hero-stat-label">Seamless</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span class="scroll-text">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CLIENTS TICKER -->
+<div id="clients">
+  <p class="clients-label">Trusted by leading clients across UAE</p>
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span class="ticker-item">DUBAI MUNICIPALITY</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">FARNEK FACILITIES</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">FUJAIRAH GOVERNMENT</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">ARABIAN RANCHES</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">VILLA SPECIALISTS</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">COMMERCIAL BUILDINGS</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">INDUSTRIAL WAREHOUSES</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">DUBAI MUNICIPALITY</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">FARNEK FACILITIES</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">FUJAIRAH GOVERNMENT</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">ARABIAN RANCHES</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">VILLA SPECIALISTS</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">COMMERCIAL BUILDINGS</span>
+      <span class="ticker-item">•</span>
+      <span class="ticker-item">INDUSTRIAL WAREHOUSES</span>
+      <span class="ticker-item">•</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label reveal">Why RoofSealing.AE</div>
+      <h2 class="section-title reveal">
+        GERMAN ENGINEERING<br>
+        <span class="accent">DUBAI READY</span>
+      </h2>
+      <p style="color:var(--gray-mid);font-size:15px;line-height:1.7;margin-top:16px;margin-bottom:10px;" class="reveal">
+        RoofSealing.ae is operated by IDT Trading LLC — exclusively focused on professional roof and building sealing solutions for residential, commercial and industrial properties across the UAE.
+      </p>
+      <div class="why-features">
+        <div class="feature-card reveal">
+          <span class="feature-icon">🇩🇪</span>
+          <h4>FRANKOSIL® TECHNOLOGY</h4>
+          <p>German liquid waterproofing with fleece reinforcement for unmatched adhesion.</p>
+        </div>
+        <div class="feature-card reveal">
+          <span class="feature-icon">🌡️</span>
+          <h4>120°C RESISTANT</h4>
+          <p>Engineered for Dubai's extreme rooftop temperatures and intense UV radiation.</p>
+        </div>
+        <div class="feature-card reveal">
+          <span class="feature-icon">🛡️</span>
+          <h4>20-YEAR WARRANTY</h4>
+          <p>Industry-leading warranty backed by certified quality management systems.</p>
+        </div>
+        <div class="feature-card reveal">
+          <span class="feature-icon">📋</span>
+          <h4>FULL INSPECTION</h4>
+          <p>Every project starts with detailed roof assessment and technical report.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal-right">
+      <div class="why-orb">
+        <div class="why-orb-ring"></div>
+        <div class="why-orb-ring"></div>
+        <div class="why-orb-ring"></div>
+        <div class="why-orb-center">
+          <div class="why-orb-num counter" data-target="20">0</div>
+          <div class="why-orb-label">YEAR<br>WARRANTY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-inner">
+    <div class="services-header">
+      <div class="section-label" style="justify-content:center;" class="reveal">Our Services</div>
+      <h2 class="section-title reveal">COMPLETE WATERPROOFING<br><span class="accent">SOLUTIONS</span></h2>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card" data-num="01">
+        <span class="service-icon">🏠</span>
+        <h3>Villa Roof Waterproofing</h3>
+        <p>Liquid membrane systems for concrete roofs, terraces and parapet details. Seamless protection against thermal expansion and UV radiation unique to Dubai villas.</p>
+        <span class="service-line"></span>
+      </div>
+      <div class="service-card" data-num="02">
+        <span class="service-icon">🏘️</span>
+        <h3>Townhouse Waterproofing</h3>
+        <p>Seamless membrane protection across shared drainage systems and structural connections, preventing leaks from spreading between connected townhouse units.</p>
+        <span class="service-line"></span>
+      </div>
+      <div class="service-card" data-num="03">
+        <span class="service-icon">🏭</span>
+        <h3>Warehouse Waterproofing</h3>
+        <p>Durable Frankosil® systems for large industrial surfaces, metal roof structures and sandwich panel configurations — built for heavy-duty UAE industrial demands.</p>
+        <span class="service-line"></span>
+      </div>
+      <div class="service-card" data-num="04">
+        <span class="service-icon">🏢</span>
+        <h3>Commercial Waterproofing</h3>
+        <p>Reliable protection for commercial buildings and technical facilities, preventing structural damage and operational interruptions across flat and large commercial roofs.</p>
+        <span class="service-line"></span>
+      </div>
+      <div class="service-card" data-num="05">
+        <span class="service-icon">🏗️</span>
+        <h3>Flat Roof Specialists</h3>
+        <p>Specialized solutions for flat roofs with pooling water risk. Our seamless system eliminates joints, overlaps and weak points that allow water infiltration over time.</p>
+        <span class="service-line"></span>
+      </div>
+      <div class="service-card" data-num="06">
+        <span class="service-icon">🔍</span>
+        <h3>Roof Leak Inspections</h3>
+        <p>Professional roof inspections with detailed technical reports identifying all potential leak sources, drainage issues and structural movement points before waterproofing.</p>
+        <span class="service-line"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="section-label" style="justify-content:center;">Our Process</div>
+      <h2 class="section-title reveal">HOW OUR SYSTEM<br><span class="accent">WORKS</span></h2>
+      <p style="color:var(--gray-mid);font-size:15px;margin-top:16px;max-width:600px;margin-left:auto;margin-right:auto;" class="reveal">
+        A reliable waterproofing system requires proper preparation, high-quality materials and precision installation — delivered in 4 engineered steps.
+      </p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num-bg">
+            <span class="step-num">01</span>
+          </div>
+          <div class="step-orbit"></div>
+        </div>
+        <h4>ROOF PREPARATION</h4>
+        <p>Surface inspection, cleaning, debris removal and crack/joint repair to ensure maximum adhesion.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num-bg">
+            <span class="step-num">02</span>
+          </div>
+          <div class="step-orbit" style="animation-duration:12s;animation-direction:reverse"></div>
+        </div>
+        <h4>LIQUID MEMBRANE</h4>
+        <p>High-performance Frankosil® membrane applied directly, bonding to substrate as a seamless waterproof layer.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num-bg">
+            <span class="step-num">03</span>
+          </div>
+          <div class="step-orbit" style="animation-duration:18s"></div>
+        </div>
+        <h4>FLEECE REINFORCEMENT</h4>
+        <p>Embedded reinforcement fleece in critical areas improves durability and structural movement adaptation.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num-wrap">
+          <div class="step-num-bg">
+            <span class="step-num">04</span>
+          </div>
+          <div class="step-orbit" style="animation-duration:22s;animation-direction:reverse"></div>
+        </div>
+        <h4>FINAL SEALED SURFACE</h4>
+        <p>Final encapsulating layer creates a continuous waterproof barrier withstanding extreme heat, UV and rainfall.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY / ISO -->
+<section id="quality">
+  <div class="quality-inner">
+    <div class="quality-text reveal-left">
+      <div class="section-label">Standards</div>
+      <h2 class="section-title">CERTIFIED <span class="green">QUALITY</span><br>& SAFETY</h2>
+      <p style="margin-top:12px;">Every project follows internationally recognized ISO-certified management systems ensuring quality, environmental responsibility and safe working procedures.</p>
+    </div>
+    <div class="iso-badges reveal-right">
+      <div class="iso-badge">
+        <div class="iso-num">ISO 9001</div>
+        <span class="iso-name">Quality Management</span>
+      </div>
+      <div class="iso-badge">
+        <div class="iso-num">ISO 14001</div>
+        <span class="iso-name">Environmental Mgmt</span>
+      </div>
+      <div class="iso-badge">
+        <div class="iso-num">ISO 45001</div>
+        <span class="iso-name">Health & Safety</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label" style="justify-content:center;" class="reveal">Investment</div>
+    <h2 class="section-title reveal" style="text-align:center;">TRANSPARENT <span class="accent">PRICING</span></h2>
+    <div class="price-card reveal">
+      <p style="color:var(--gray-mid);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">High-Performance Liquid Membrane Systems</p>
+      <div class="price-range">AED 200 – AED 400</div>
+      <div class="price-unit">per square meter</div>
+      <p class="price-note">
+        Pricing depends on roof size, surface condition, accessibility, drainage details and the waterproofing system selected. 
+        A professional on-site inspection is required to assess your roof and provide an accurate quotation tailored to your property.
+      </p>
+      <a href="https://wa.me/971523140524" class="btn-primary" style="margin-top:30px;display:inline-flex;" target="_blank">
+        GET MY FREE QUOTE
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-label" style="justify-content:center;">Knowledge Base</div>
+      <h2 class="section-title reveal" style="text-align:center;">COMMON <span class="accent">QUESTIONS</span></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">Why is my roof leaking after rain in Dubai?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Roof leaks after rainfall are often caused by damaged waterproofing membranes, cracked roof surfaces or blocked drainage systems. High temperatures and UV exposure weaken older waterproofing layers over time, allowing water to penetrate the roof structure during rainfall.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How can I stop a roof leak permanently?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Temporary repairs may stop water for a short time, but permanent solutions require identifying the exact source of the leak. Professional waterproofing systems create a seamless membrane across the roof surface, sealing cracks, joints and penetrations to prevent water from entering the structure.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the best waterproofing system for roofs in Dubai?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Liquid membrane waterproofing systems are widely used because they form seamless protective layers without joints or overlaps. These systems adapt to structural movement and provide durable protection against UV radiation, extreme heat and rainfall — exactly what Dubai's climate demands.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How do I know if my roof needs waterproofing?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Signs include water stains on ceilings, damp walls, peeling paint, mold growth or visible cracks in the roof surface. A professional roof inspection can determine the condition of the existing waterproofing system and recommend appropriate action.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which types of roofs can be waterproofed?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Waterproofing systems can be applied to a wide range of roof types including concrete roofs, tiled roofs, metal roofs, terraces and sandwich panel roofs used in industrial buildings. Our experts assess your specific surface before recommending the right system.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why can durable roof waterproofing not be very cheap?<span class="faq-icon">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Roof surfaces in Dubai can reach temperatures above 70–80°C under constant UV radiation. Professional membranes contain advanced UV-resistant stabilizers, high-grade polymers and protective additives that prevent brittleness and degradation. Lower-cost coatings lack these and fail quickly, leading to repeated repair costs.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-inner">
+    <div class="test-header">
+      <div class="section-label" style="justify-content:center;">Client Reviews</div>
+      <h2 class="section-title reveal" style="text-align:center;">WHAT CLIENTS <span class="accent">SAY</span></h2>
+    </div>
+    <div class="test-track">
+      <div class="test-slider">
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">Recently purchased a townhouse and decided to invest in protection with RoofSealing.ae. Couldn't be happier! Their team ensured my new home is shielded from any potential water damage, giving me peace of mind for years to come.</p>
+          <div class="test-author">Tina Meyer</div>
+          <div class="test-role">Townhouse Client, Dubai</div>
+        </div>
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">My villa in Arabian Ranches is now leak-free and completely protected from the elements. Their expert team delivered exceptional service, ensuring every corner of my roof was sealed to perfection. Highly recommend!</p>
+          <div class="test-author">Joshua</div>
+          <div class="test-role">Villa Client, Arabian Ranches</div>
+        </div>
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">After struggling with persistent water leaks around my windows, RoofSealing.ae's professional team swiftly identified the issue and applied their sealing solution with precision. My home is now dry and secure.</p>
+          <div class="test-author">Tarek</div>
+          <div class="test-role">Window Sealing Client</div>
+        </div>
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">Our warehouse roof was a constant headache. RoofSealing.ae applied the Frankosil system and we haven't had a single issue in two years. Worth every dirham — professional from inspection to final coat.</p>
+          <div class="test-author">Mohammed Al Hassan</div>
+          <div class="test-role">Warehouse Owner, Jebel Ali</div>
+        </div>
+        <!-- duplicate for seamless loop -->
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">Recently purchased a townhouse and decided to invest in protection with RoofSealing.ae. Couldn't be happier! Their team ensured my new home is shielded from any potential water damage, giving me peace of mind for years to come.</p>
+          <div class="test-author">Tina Meyer</div>
+          <div class="test-role">Townhouse Client, Dubai</div>
+        </div>
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">My villa in Arabian Ranches is now leak-free and completely protected from the elements. Their expert team delivered exceptional service, ensuring every corner of my roof was sealed to perfection. Highly recommend!</p>
+          <div class="test-author">Joshua</div>
+          <div class="test-role">Villa Client, Arabian Ranches</div>
+        </div>
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">After struggling with persistent water leaks around my windows, RoofSealing.ae's professional team swiftly identified the issue and applied their sealing solution with precision. My home is now dry and secure.</p>
+          <div class="test-author">Tarek</div>
+          <div class="test-role">Window Sealing Client</div>
+        </div>
+        <div class="test-card">
+          <div class="stars">★★★★★</div>
+          <p class="test-text">Our warehouse roof was a constant headache. RoofSealing.ae applied the Frankosil system and we haven't had a single issue in two years. Worth every dirham — professional from inspection to final coat.</p>
+          <div class="test-author">Mohammed Al Hassan</div>
+          <div class="test-role">Warehouse Owner, Jebel Ali</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="cta-grid-overlay"></div>
+  <div class="cta-inner">
+    <div class="section-label" style="justify-content:center;" class="reveal">Get Protected Today</div>
+    <h2 class="cta-title reveal">
+      PROTECT YOUR ROOF<br>
+      <span style="color:var(--orange)">BEFORE THE NEXT RAIN</span>
+    </h2>
+    <p class="cta-sub reveal">Free on-site consultation. Professional inspection. 20-year warranty. Available across Dubai and all UAE.</p>
+    <a href="tel:+971523140524" class="cta-phone reveal">+971 52 314 0524</a>
+    <div class="cta-buttons reveal">
+      <a href="https://wa.me/971523140524" class="btn-primary" target="_blank">
+        💬 WHATSAPP US NOW
+      </a>
+      <a href="tel:+971523140524" class="btn-secondary">
+        📞 CALL DIRECTLY
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">ROOF<span>SEALING</span>.AE</span>
+      <p class="footer-desc">Professional roof waterproofing services in Dubai and across the UAE. German Frankosil® liquid membrane technology for villas, townhouses, warehouses and commercial buildings. Operated by IDT Trading LLC.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/roofsealing_uae/" class="social-btn" target="_blank">📷</a>
+        <a href="https://www.youtube.com/@RoofSealing" class="social-btn" target="_blank">▶</a>
+        <a href="https://wa.me/971523140524" class="social-btn" target="_blank">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Roof Waterproofing</a></li>
+        <li><a href="#">Basement Waterproofing</a></li>
+        <li><a href="#">Balcony Sealing</a></li>
+        <li><a href="#">Concrete Waterproofing</a></li>
+        <li><a href="#">Terrace Waterproofing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Specialisms</h4>
+      <ul>
+        <li><a href="#">Villa Roofs</a></li>
+        <li><a href="#">Townhouse Roofs</a></li>
+        <li><a href="#">Warehouse Roofs</a></li>
+        <li><a href="#">Commercial Roofs</a></li>
+        <li><a href="#">Flat Roofs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About RoofSealing</a></li>
+        <li><a href="#">Quality Certifications</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="https://roofsealing.ae/terms-services/">Terms & Services</a></li>
+        <li><a href="#">Imprint</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 RoofSealing.ae – IDT Trading LLC. All Rights Reserved.</span>
+    <span style="color:var(--orange)">🛡️ 20-Year Waterproofing Warranty</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/971523140524" class="wa-float" target="_blank">💬</a>
+
+<script>
+  // ── LOADER ──
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1200);
+  });
+
+  // ── CUSTOM CURSOR ──
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animateCursor() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button, .feature-card, .service-card, .faq-q, .step').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+      cursorRing.style.width = '60px';
+      cursorRing.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      cursorRing.style.width = '40px';
+      cursorRing.style.height = '40px';
+    });
+  });
+
+  // ── PARTICLE SYSTEM ──
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+  function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.3;
+      this.vy = -Math.random() * 0.5 - 0.1;
+      this.size = Math.random() * 2 + 0.5;
+      this.opacity = Math.random() * 0.4 + 0.1;
+      this.color = Math.random() > 0.7 ? '#ff6b00' : Math.random() > 0.5 ? '#00c97a' : '#ffffff';
+      this.life = 0; this.maxLife = Math.random() * 400 + 200;
+    }
+    update() {
+      this.x += this.vx; this.y += this.vy; this.life++;
+      if (this.life > this.maxLife || this.y < -10) this.reset();
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = this.color;
+      ctx.globalAlpha = this.opacity * (1 - this.life / this.maxLife);
+      ctx.fill();
+    }
+  }
+  for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+  // Connection lines between nearby particles
+  function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 100) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = 'rgba(255,107,0,0.06)';
+          ctx.globalAlpha = (1 - d/100) * 0.3;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = 1;
+    drawConnections();
+    particles.forEach(p => { p.update(); p.draw(); });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateParticles);
+  }
+  animateParticles();
+
+  // ── NAVBAR SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── SCROLL REVEAL ──
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── COUNTER ANIMATION ──
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = parseInt(entry.target.dataset.target);
+        let current = 0;
+        const step = target / 60;
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          entry.target.textContent = Math.floor(current);
+        }, 25);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  // ── FAQ ACCORDION ──
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').classList.remove('open');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.classList.add('open');
+      }
+    });
+  });
+
+  // ── HERO PARALLAX ──
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const heroContent = document.querySelector('.hero-content');
+    if (heroContent) heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+    const grid = document.querySelector('.hero-grid');
+    if (grid) grid.style.transform = `perspective(600px) rotateX(60deg) translateY(${-10 + scrollY * 0.05}%)`;
+  });
+
+  // ── INTERACTIVE GRID MOUSE ──
+  document.getElementById('hero').addEventListener('mousemove', e => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const grid = document.querySelector('.hero-grid');
+    if (grid) {
+      grid.style.backgroundPosition = `${x * 60}px ${y * 60}px`;
+    }
+  });
+
+  // ── MAGNETIC BUTTONS ──
+  document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta').forEach(btn => {
+    btn.addEventListener('mousemove', e => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) translateY(-3px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+  // ── RIPPLE EFFECT ON CARDS ──
+  document.querySelectorAll('.service-card, .feature-card').forEach(card => {
+    card.addEventListener('click', e => {
+      const ripple = document.createElement('span');
+      const rect = card.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      ripple.style.cssText = `
+        position:absolute; border-radius:50%;
+        background:rgba(255,107,0,0.2);
+        width:${size}px; height:${size}px;
+        left:${e.clientX - rect.left - size/2}px;
+        top:${e.clientY - rect.top - size/2}px;
+        animation: ripple-anim .6s ease-out forwards;
+        pointer-events:none; z-index:10;
+      `;
+      card.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+  });
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes ripple-anim {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(2); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // ── SMOOTH ANCHOR SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
